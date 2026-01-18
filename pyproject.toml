@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-release-tools"
+version = "0.1.0"
+description = "Reusable Python release and versioning utilities"
+requires-python = ">=3.12"
+dependencies = [
+    "mypy>=1.19.1",
+    "pytest>=9.0.2",
+    "ruff>=0.14.12",
+]
+
+[project.scripts]
+release-tools = "python_release_tools.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 119
+
+[tool.ruff.lint]
+select = [
+    "F",  # Pyflakes
+    "E",  # PEP 8
+    "W",  # PEP 8 warnings
+    "C",  # Complexity
+    "N",  # Naming conventions
+    "T",  # Type hints
+    "PL", # Pylint settings
+    "I",  # Isort
+    "RUF", # Ruff-specific rules
+    "D", # Docstrings
+]
+ignore = [
+    "N815",  # Variable in class scope should not be mixedCase
+]
+
+[tool.mypy]
+strict=true
+ignore_missing_imports = true
+disallow_untyped_decorators = false
